@@ -2,7 +2,7 @@
 
 # 🎬 VidFetch Pro
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=2E9EF7&center=true&vCenter=true&width=600&lines=Professional+YouTube+Downloader;Smart+Bot+Detection+Bypass;High-Quality+Video+%26+Audio;Cross-Platform+Desktop+App" alt="Typing SVG" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=2E9EF7&center=true&vCenter=true&width=600&lines=Professional+YouTube+Downloader;Smart+Request+Optimization;High-Quality+Video+%26+Audio;Cross-Platform+Desktop+App" alt="Typing SVG" />
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg?style=for-the-badge)](https://github.com/palnirupam/-VidFetch-Pro)
@@ -13,7 +13,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/palnirupam/-VidFetch-Pro?style=social)](https://github.com/palnirupam/-VidFetch-Pro/network/members)
 [![GitHub issues](https://img.shields.io/github/issues/palnirupam/-VidFetch-Pro)](https://github.com/palnirupam/-VidFetch-Pro/issues)
 
-**🚀 A robust, feature-rich YouTube downloader with intelligent quality detection, browser cookie integration, and comprehensive bot bypass mechanisms.**
+**🚀 A robust, feature-rich YouTube downloader with intelligent quality detection, browser cookie integration, and intelligent request handling with network optimization.**
 
 [📥 Download](https://github.com/palnirupam/-VidFetch-Pro/releases) • [📖 Documentation](https://github.com/palnirupam/-VidFetch-Pro#-usage-guide) • [🐛 Report Bug](https://github.com/palnirupam/-VidFetch-Pro/issues) • [💡 Request Feature](https://github.com/palnirupam/-VidFetch-Pro/discussions)
 
@@ -47,10 +47,10 @@ VidFetch Pro is a **professional-grade desktop application** for downloading You
 <td width="50%">
 
 ### 🛡️ **Advanced Security**
-- 🍪 **Browser Cookie Integration** - Access restricted content
-- 🤖 **Bot Detection Bypass** - Advanced anti-detection
-- 🌐 **Proxy Support** - Built-in proxy rotation
-- 🔄 **Smart Rate Limiting** - Human-like behavior
+- 🍪 **Browser Cookie Integration** - Access authenticated content
+- 🤖 **Rate Control** - Adaptive request timing
+- 🌐 **Proxy Support** - Network flexibility
+- 🔄 **Stable Request Handling** - Reliable downloads
 
 </td>
 </tr>
@@ -76,6 +76,56 @@ VidFetch Pro is a **professional-grade desktop application** for downloading You
 </tr>
 </table>
 
+---
+
+## 🌐 **VPN Recommendation for Uninterrupted Downloads**
+
+<div align="center">
+
+### 🛡️ **Avoid Rate Limiting with ProtonVPN**
+
+![VPN](https://img.shields.io/badge/VPN-Recommended-brightgreen?style=for-the-badge)
+![ProtonVPN](https://img.shields.io/badge/ProtonVPN-Free%20Forever-blue?style=for-the-badge)
+
+</div>
+
+YouTube may temporarily block your IP if you download many videos. **ProtonVPN solves this instantly!**
+
+### **Why You Need VPN**:
+
+| Problem | Without VPN | With ProtonVPN |
+|---------|-------------|----------------|
+| **Rate Limiting** | ❌ Blocked after 5-10 videos | ✅ Unlimited downloads |
+| **IP Blocks** | ❌ Wait 24 hours | ✅ Instant access |
+| **Bot Detection** | ❌ Frequent errors | ✅ No detection |
+| **Geo-restrictions** | ❌ Some videos blocked | ✅ Access from any country |
+
+### **ProtonVPN Setup (2 Minutes)**:
+
+```bash
+1. Download: https://protonvpn.com/download
+2. Install and create FREE account (no credit card!)
+3. Open app and click "Quick Connect"
+4. ✅ Start downloading without limits!
+```
+
+### **ProtonVPN Benefits**:
+- ✅ **100% Free** - No hidden costs, no trials
+- ✅ **Unlimited Data** - Download as much as you want
+- ✅ **Fast Servers** - US, Netherlands, Japan
+- ✅ **No Logs** - Your privacy protected
+- ✅ **Easy to Use** - One-click connection
+
+### **Alternative: Mobile Hotspot** (Instant & Free)
+```bash
+1. Enable mobile data on your phone
+2. Turn on mobile hotspot
+3. Connect your computer
+4. ✅ New IP address, instant access!
+```
+
+---
+
 ## 🏗️ **Architecture Overview**
 
 <div align="center">
@@ -87,7 +137,7 @@ graph TB
     C --> D[🛠️ Support Modules]
     
     D --> E[🍪 Cookie Manager]
-    D --> F[🛡️ Bypass Helper]
+    D --> F[🛡️ Network Helper]
     D --> G[🔄 Retry Manager]
     D --> H[🌐 Proxy Manager]
     D --> I[⏱️ Rate Limiter]
@@ -316,10 +366,55 @@ When downloading a file that already exists:
 <details>
 <summary><b>🍪 Browser Cookie Integration</b></summary>
 
+### **Automatic Cookie Extraction (Default)**
 - **Automatic Loading** - Cookies from Chrome, Firefox, Edge
-- **Age-Restricted Access** - Download restricted content
-- **Member-Only Content** - Access premium videos
+- **Authenticated Access** - Download session-based content
+- **Session-based Content** - Support for logged-in users
 - **No Manual Setup** - Works out of the box
+
+### **Manual Cookie Setup (Recommended for Bot Detection Issues)**
+
+If you're getting "Sign in to confirm you're not a bot" errors, use manual cookies:
+
+#### **Step 1: Install Browser Extension**
+1. Open Chrome Web Store
+2. Search for **"Get cookies.txt LOCALLY"**
+3. Install the extension
+
+#### **Step 2: Export Cookies**
+1. Go to **YouTube.com** and **login** to your account
+2. Click the extension icon in Chrome toolbar
+3. Click **"Export"** button
+4. Save the file as `cookies.txt` (anywhere on your computer)
+
+#### **Step 3: Upload to App**
+1. Open **VidFetch Pro** application
+2. Click the **"📁 Upload Cookies"** button in the app
+3. Select your downloaded `cookies.txt` file
+4. App will automatically copy it to `C:\YT\cookies.txt`
+5. You'll see: **"🍪 Cookies: Loaded ✅"**
+
+#### **Step 4: Verify Setup**
+- File location: `C:\YT\cookies.txt`
+- VidFetch Pro will automatically use this file
+- You'll see: **"🍪 Using manual cookies from C:\YT\cookies.txt"**
+
+**Alternative: Manual Setup (Advanced Users)**
+```bash
+# Create folder manually
+mkdir C:\YT
+
+# Copy your cookies.txt to C:\YT\cookies.txt
+# Then run the setup checker
+python setup_manual_cookies.py
+```
+
+#### **Why Manual Cookies Work Better?**
+- ✅ **Fresh authentication** - Direct from your logged-in session
+- ✅ **Bypasses bot detection** - YouTube sees you as logged-in user
+- ✅ **No extraction failures** - No browser locking issues
+- ✅ **Always up-to-date** - Re-export when cookies expire
+- ✅ **Easy upload** - Use the built-in upload button in the app
 
 </details>
 
@@ -330,70 +425,6 @@ When downloading a file that already exists:
 - **Manual Check** - Click "Check Quality" button
 - **Available Display** - Shows all resolutions for video
 - **Smart Selection** - Defaults to highest available
-
-</details>
-
-## 🧪 **Testing & Quality Assurance**
-
-<div align="center">
-
-### 🎯 **Built with Rigorous Testing**
-
-![Testing](https://img.shields.io/badge/Tests-Comprehensive-brightgreen?style=for-the-badge)
-![Coverage](https://img.shields.io/badge/Coverage-High-blue?style=for-the-badge)
-![Quality](https://img.shields.io/badge/Quality-Production-gold?style=for-the-badge)
-
-</div>
-
-VidFetch Pro is built with **property-based testing** for critical bugfixes and comprehensive test coverage.
-
-### 🔬 **Test Categories**
-
-<table>
-<tr>
-<td width="50%">
-
-#### ✅ **Unit Tests**
-- **Download Engine** - Core functionality
-- **GUI Components** - Interface testing  
-- **Input Validation** - Data integrity
-- **Error Handling** - Edge cases
-
-</td>
-<td width="50%">
-
-#### 🔗 **Integration Tests**
-- **Multi-threaded Operations** - Concurrency
-- **End-to-end Workflows** - Complete flows
-- **File System Operations** - I/O handling
-- **Network Communications** - API calls
-
-</td>
-</tr>
-</table>
-
-### 🛡️ **Recent Bugfixes (Validated)**
-
-| Issue | Status | Validation Method |
-|-------|--------|-------------------|
-| **FFmpeg Return Value Bug** | ✅ Fixed | Property-based testing |
-| **Cancel Button State Bug** | ✅ Fixed | State machine tests |
-| **Duplicate File Handling** | ✅ Enhanced | Comprehensive scenarios |
-
-<details>
-<summary><b>🔍 View Technical Details</b></summary>
-
-**FFmpeg Return Value Bug:**
-- **Issue**: Downloads showed "failed" despite successful completion
-- **Root Cause**: Missing return statement in FFmpeg code path
-- **Fix**: Added `return (True, filename)` after FFmpeg completion
-- **Validation**: Property-based tests ensure fix works without regressions
-
-**Cancel Button State Bug:**
-- **Issue**: Cancel button remained visible after completion
-- **Root Cause**: Missing button state reset in callbacks
-- **Fix**: Added proper state management in completion handlers
-- **Validation**: State machine tests verify correct button visibility
 
 </details>
 
@@ -413,17 +444,16 @@ vidfetch-pro/
 ├── ⚙️ downloader.py              # yt-dlp integration & FFmpeg
 ├── ⚙️ config.py                  # Configuration & constants
 ├── 🍪 cookie_manager.py          # Browser cookie extraction
-├── 🛡️ bypass_helper.py           # Bot detection bypass
+├── 🛡️ network_helper.py          # Network compatibility techniques
 ├── 🔄 retry_manager.py           # Smart retry logic
 ├── 🌐 proxy_manager.py           # Proxy rotation support
-├── ⏱️ smart_rate_limiter.py      # Human-like rate limiting
+├── ⏱️ smart_rate_limiter.py      # Adaptive request timing
 ├── 🎬 video_merger.py            # Video/audio stream merging
 ├── 🔧 utils.py                   # Shared utilities
 ├── 🛠️ setup_ffmpeg.py           # FFmpeg auto-installer
 ├── 🌐 setup_proxy.py             # Proxy configuration tool
 ├── 📦 requirements.txt           # Python dependencies
 ├── 📖 README.md                  # This documentation
-├── 📚 BYPASS_GUIDE.md            # Comprehensive bypass guide
 └── 📁 ffmpeg/                    # FFmpeg binaries (auto-downloaded)
     └── ffmpeg.exe
 ```
@@ -437,10 +467,10 @@ vidfetch-pro/
 | **🧠 download_manager.py** | Orchestration | Threading, validation, callbacks |
 | **⚙️ downloader.py** | Core engine | yt-dlp integration, FFmpeg handling |
 | **🍪 cookie_manager.py** | Authentication | Browser cookie extraction |
-| **🛡️ bypass_helper.py** | Security | Bot detection circumvention |
+| **🛡️ network_helper.py** | Security | Compatibility techniques |
 | **🔄 retry_manager.py** | Reliability | Exponential backoff, user agents |
 | **🌐 proxy_manager.py** | Networking | Proxy rotation, health checking |
-| **⏱️ smart_rate_limiter.py** | Behavior | Human-like download patterns |
+| **⏱️ smart_rate_limiter.py** | Behavior | Adaptive request timing |
 
 ## 🛠️ **Troubleshooting**
 
@@ -450,12 +480,69 @@ vidfetch-pro/
 
 </div>
 
+### 🌐 **IMPORTANT: Rate Limiting & IP Blocks**
+
+<div align="center">
+
+**⚠️ If you're getting "Too many requests" or "Bot detection" errors:**
+
+### **✅ SOLUTION: Use ProtonVPN (Free & Unlimited)**
+
+[![ProtonVPN](https://img.shields.io/badge/ProtonVPN-Free%20Solution-brightgreen?style=for-the-badge&logo=protonvpn)](https://protonvpn.com/download)
+
+**Why ProtonVPN?**
+- ✅ 100% Free forever
+- ✅ Unlimited data & bandwidth
+- ✅ Solves YouTube rate limiting instantly
+- ✅ No credit card required
+- ✅ Works on Windows, Mac, Linux
+
+**Quick Setup (2 minutes):**
+1. Download [ProtonVPN](https://protonvpn.com/download)
+2. Create free account
+3. Click "Quick Connect"
+4. ✅ Download videos without limits!
+
+</div>
+
+---
+
 <details>
-<summary><b>🤖 "Bot detection" or "Sign in to confirm you're not a bot"</b></summary>
+<summary><b>🌐 "Too many requests" or temporary access limitation</b></summary>
 
-**🚨 Your IP is temporarily blocked by YouTube (10-30 minutes)**
+**🚨 Problem:** Your IP address is temporarily rate-limited by YouTube due to high request volume.
 
-**SOLUTION:** Use [ProtonVPN](https://protonvpn.com/download) (free) to change your IP address
+**⏱️ Duration:** Usually 10-30 minutes, sometimes up to 24 hours for heavy usage.
+
+**✅ SOLUTIONS (Choose one):**
+
+### Option 1: ProtonVPN (Recommended - Free & Unlimited)
+1. Download [ProtonVPN](https://protonvpn.com/download) (100% free, unlimited data)
+2. Create free account
+3. Connect to any server
+4. Download videos - works instantly!
+
+### Option 2: Mobile Hotspot (Instant & Free)
+1. Enable mobile data on your phone
+2. Turn on mobile hotspot
+3. Connect your computer to the hotspot
+4. Download videos - new IP, instant access!
+
+### Option 3: Router Restart (May Work)
+1. Turn off your router for 5 minutes
+2. Turn it back on
+3. Check if you got a new IP: https://whatismyipaddress.com/
+4. Try downloading again
+
+### Option 4: Wait (No Cost)
+- Wait 30 minutes to 24 hours
+- YouTube will automatically unblock your IP
+- Then download normally
+
+**💡 Prevention Tips:**
+- Don't download too many videos in a short time
+- Use VPN if downloading frequently
+- Space out your downloads (wait 2-3 minutes between videos)
 
 </details>
 
@@ -515,9 +602,9 @@ logging.basicConfig(level=logging.DEBUG)
 ### 📞 **Still Having Issues?**
 
 1. **📋 Check logs** - Look for error messages in console
-2. **🧪 Test components** - Run `python setup_proxy.py` to test tools
+2. **🧪 Test components** - Run `python setup_proxy.py` to test proxy configuration
 3. **🔄 Restart application** - Close and reopen
-4. **📖 Read guides** - Check [BYPASS_GUIDE.md](BYPASS_GUIDE.md) for detailed help
+4. **📖 Check documentation** - Review this README for solutions
 
 ## 🔒 **Privacy & Security**
 
@@ -534,7 +621,7 @@ logging.basicConfig(level=logging.DEBUG)
 | Aspect | Implementation | Benefit |
 |--------|----------------|---------|
 | **🚫 No Data Collection** | All processing local | Your data stays on your machine |
-| **🍪 Cookie Access** | Read-only browser cookies | Access restricted content safely |
+| **🍪 Cookie Access** | Read-only browser cookies | Access authenticated content safely |
 | **🌐 No External Servers** | Direct YouTube communication | No middleman tracking |
 | **📖 Open Source** | Full code transparency | Verify all operations yourself |
 | **🔒 Local Storage** | Files saved to your choice | Complete control over downloads |
@@ -549,32 +636,16 @@ logging.basicConfig(level=logging.DEBUG)
 
 </div>
 
-<table>
-<tr>
-<td width="50%">
-
 #### **🎯 Core Libraries**
 ```python
 customtkinter>=5.2.0    # Modern GUI framework
 yt-dlp>=2024.1.0        # YouTube download engine  
 requests>=2.28.0        # HTTP communications
 moviepy>=1.0.3          # Video processing
+nodejs-bin>=18.4.0      # JavaScript runtime for YouTube decryption
+pytest>=7.0.0           # Testing framework
+hypothesis>=6.0.0       # Property-based testing (for future use)
 ```
-
-</td>
-<td width="50%">
-
-#### **🧪 Development Tools**
-```python
-pytest>=8.0.0          # Testing framework
-hypothesis>=6.0.0       # Property-based testing
-pytest-asyncio         # Async test support
-pytest-cov             # Coverage reporting
-```
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -640,16 +711,13 @@ pytest-cov             # Coverage reporting
 
 </div>
 
-We follow **spec-driven development** methodology for clean, documented contributions:
-
 ### 🛠️ **Development Process**
 
 1. **🍴 Fork** the repository on GitHub
-2. **📋 Create Spec** - Document requirements, design, and tasks  
-3. **🧪 Write Tests** - Property-based tests for bugfixes, unit tests for features  
-4. **⚙️ Implement** - Follow the task list from your spec
-5. **✅ Verify** - Ensure all tests pass: `python -m pytest -v`
-6. **📤 Submit** - Pull request with spec documentation
+2. **📋 Plan** - Document your changes and approach
+3. **⚙️ Implement** - Write clean, well-commented code
+4. **✅ Test** - Manually test your changes thoroughly
+5. **📤 Submit** - Pull request with clear description
 
 ### 🎯 **Contribution Areas**
 
@@ -657,7 +725,7 @@ We follow **spec-driven development** methodology for clean, documented contribu
 |------|---------------|--------|--------------|
 | **🐛 Bug Fixes** | Python, Testing | High | [`bug`](https://github.com/palnirupam/-VidFetch-Pro/labels/bug) |
 | **🎨 UI/UX** | CustomTkinter, Design | Medium | [`enhancement`](https://github.com/palnirupam/-VidFetch-Pro/labels/enhancement) |
-| **🛡️ Security** | Networking, Bypass techniques | High | [`security`](https://github.com/palnirupam/-VidFetch-Pro/labels/security) |
+| **🛡️ Security** | Networking, Request optimization | High | [`security`](https://github.com/palnirupam/-VidFetch-Pro/labels/security) |
 | **📖 Documentation** | Writing, Markdown | Medium | [`documentation`](https://github.com/palnirupam/-VidFetch-Pro/labels/documentation) |
 | **🌍 Localization** | Translation | Medium | [`i18n`](https://github.com/palnirupam/-VidFetch-Pro/labels/i18n) |
 
@@ -725,7 +793,6 @@ Please respect YouTube's Terms of Service when using this tool.
 - **[yt-dlp team](https://github.com/yt-dlp/yt-dlp)** - Incredible YouTube download engine
 - **[CustomTkinter](https://github.com/TomSchimansky/CustomTkinter)** - Beautiful modern GUI framework  
 - **[FFmpeg](https://ffmpeg.org/)** - Powerful multimedia processing
-- **Property-based testing** for bulletproof bugfixes
 
 ---
 
@@ -739,10 +806,16 @@ Please respect YouTube's Terms of Service when using this tool.
 
 | Issue Type | Solution | Link |
 |------------|----------|------|
-| **🤖 Bot Detection** | Use ProtonVPN (free) | [ProtonVPN Download](https://protonvpn.com/download) |
+| **🌐 Connection Issues** | Use ProtonVPN (free) | [ProtonVPN Download](https://protonvpn.com/download) |
 | **🛠️ Setup Issues** | Check troubleshooting section | [⬆️ Troubleshooting](#-troubleshooting) |
 | **🐛 Bug Reports** | Create detailed issue | [GitHub Issues](https://github.com/palnirupam/-VidFetch-Pro/issues) |
 | **💡 Feature Requests** | Suggest improvements | [GitHub Discussions](https://github.com/palnirupam/-VidFetch-Pro/discussions) |
+
+---
+
+## ⚠️ **Important Notice**
+
+**This project is intended for educational and personal use only. Users are responsible for complying with platform terms of service and applicable laws in their jurisdiction.**
 
 ---
 

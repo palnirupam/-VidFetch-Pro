@@ -2,3 +2,6 @@ customtkinter>=5.2.0
 yt-dlp>=2024.1.0
 requests>=2.28.0
 moviepy>=1.0.3
+pytest>=7.0.0
+hypothesis>=6.0.0
+nodejs-bin>=18.4.0  # JavaScript runtime for YouTube decryption

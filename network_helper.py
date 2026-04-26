@@ -1,7 +1,7 @@
 """
-Advanced YouTube Bypass Helper
+Advanced YouTube Network Helper
 
-This module provides additional bypass methods when standard approaches fail.
+This module provides additional network optimization methods when standard approaches fail.
 """
 
 import time
@@ -30,9 +30,7 @@ def get_alternative_download_options():
         'force_json': False,
         'simulate': False,
         
-        # Bypass geo-restrictions
-        'geo_bypass': True,
-        'geo_bypass_country': 'US',
+        # Note: geo_bypass removed - conflicts with VPN IP
         
         # Use different user agent strategy
         'user_agent': get_random_mobile_ua(),
@@ -130,8 +128,8 @@ def wait_and_retry_strategy():
     return wait_time
 
 
-def get_bypass_suggestions():
-    """Get user-friendly bypass suggestions."""
+def get_network_suggestions():
+    """Get user-friendly network optimization suggestions."""
     return [
         "Wait 10-15 minutes before trying again",
         "Try downloading a different video first",

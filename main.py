@@ -1,5 +1,5 @@
 """
-YouTube Downloader Application Entry Point
+YouTube Downloader Application Entry Point (OLD CustomTkinter version)
 
 This module initializes and launches the YouTube Downloader GUI application.
 """

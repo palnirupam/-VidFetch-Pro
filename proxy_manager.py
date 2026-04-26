@@ -63,6 +63,66 @@ class ProxyManager:
         except Exception as e:
             print(f"Failed to save proxy config: {e}")
     
+    def _is_valid_proxy_url(self, proxy_url: Optional[str]) -> bool:
+        """
+        Validate proxy URL format.
+        
+        Args:
+            proxy_url: Proxy URL to validate
+            
+        Returns:
+            True if URL is valid, False otherwise
+        """
+        if proxy_url is None:
+            return False
+        
+        # Check for invalid values
+        if proxy_url in ["0", "", " ", "http://0", "https://0", "socks5://0"]:
+            return False
+        
+        # Check for valid protocol
+        valid_protocols = ["http://", "https://", "socks5://"]
+        if not any(proxy_url.startswith(protocol) for protocol in valid_protocols):
+            return False
+        
+        # Extract URL after protocol
+        try:
+            protocol_end = proxy_url.index("://") + 3
+            url_part = proxy_url[protocol_end:]
+            
+            # Check for host and port components
+            if not url_part or url_part.strip() == "":
+                return False
+            
+            # Check for invalid host values
+            if url_part in ["0", "0:", ":0"]:
+                return False
+            
+            # Basic check for host:port format
+            if ":" in url_part:
+                host, port = url_part.rsplit(":", 1)
+                if not host or not port:
+                    return False
+                # Check for invalid host
+                if host in ["0", ""]:
+                    return False
+                # Validate port is numeric
+                try:
+                    port_num = int(port)
+                    if port_num < 1 or port_num > 65535:
+                        return False
+                except ValueError:
+                    return False
+            else:
+                # No port specified, just check host exists and is valid
+                if not url_part or url_part.strip() == "" or url_part == "0":
+                    return False
+            
+            return True
+            
+        except (ValueError, IndexError):
+            return False
+    
     def add_proxy(self, proxy_url: str, protocol: str = 'http'):
         """
         Add a proxy to the rotation pool.
@@ -106,7 +166,8 @@ class ProxyManager:
             Proxy URL in format "protocol://url" or None if no proxies configured
         """
         with self.lock:
-            if not self.proxies:
+            # Explicit check for empty proxy list
+            if len(self.proxies) == 0:
                 return None
             
             # Find next healthy proxy
@@ -117,17 +178,23 @@ class ProxyManager:
                 if proxy['healthy']:
                     protocol = proxy['protocol']
                     url = proxy['url']
-                    return f"{protocol}://{url}"
+                    proxy_url = f"{protocol}://{url}"
+                    
+                    # Validate proxy URL before returning
+                    if self._is_valid_proxy_url(proxy_url):
+                        return proxy_url
+                    else:
+                        # Invalid proxy URL, mark as unhealthy and continue
+                        proxy['healthy'] = False
+                        self.current_index = (self.current_index + 1) % len(self.proxies)
+                        attempts += 1
+                        continue
                 
                 # Move to next proxy if current is unhealthy
                 self.current_index = (self.current_index + 1) % len(self.proxies)
                 attempts += 1
             
-            # No healthy proxies found, return first one anyway
-            if self.proxies:
-                proxy = self.proxies[0]
-                return f"{proxy['protocol']}://{proxy['url']}"
-            
+            # No healthy proxies found, return None instead of unhealthy proxy
             return None
     
     def rotate_proxy(self):

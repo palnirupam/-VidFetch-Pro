@@ -8,6 +8,7 @@ import platform
 from pathlib import Path
 
 # Quality mapping from UI labels to yt-dlp format strings
+# Optimized for maximum quality - prefers best available formats
 QUALITY_MAP = {
     "480p": "bestvideo[height<=480]+bestaudio/best[height<=480]",
     "720p": "bestvideo[height<=720]+bestaudio/best[height<=720]",
@@ -27,6 +28,15 @@ QUALITY_OPTIONS = ["480p", "720p", "1080p", "4K", "8K"]
 
 # Available format options for GUI dropdown
 FORMAT_OPTIONS = ["Video", "Audio"]
+
+# Quality height mapping for progressive fallback logic
+QUALITY_HEIGHT_MAP = {
+    "480p": 480,
+    "720p": 720,
+    "1080p": 1080,
+    "4K": 2160,
+    "8K": 4320
+}
 
 
 def get_default_download_location() -> Path:
